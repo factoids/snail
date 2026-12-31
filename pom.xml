@@ -53,7 +53,7 @@
     <dep.nullaway.version>0.14.4</dep.nullaway.version>
     <dep.palantir-java-format.version>2.103.0</dep.palantir-java-format.version>
     <dep.postgresql.version>42.7.15</dep.postgresql.version>
-    <dep.slf4j.version>2.0.19</dep.slf4j.version>
+    <dep.slf4j.version>2.0.20</dep.slf4j.version>
     <dep.spotbugs-annotations.version>4.10.5</dep.spotbugs-annotations.version>
     <errorprone.checks>-Xep:CatchingUnchecked:ERROR -Xep:InterruptedExceptionSwallowed:ERROR -Xep:PrivateConstructorForUtilityClass:ERROR -Xep:ReturnsNullCollection:ERROR -Xep:SystemExitOutsideMain:ERROR -Xep:SystemOut:ERROR -Xep:UnusedException:ERROR</errorprone.checks>
     <jdk.build.range>[${jdk.version},26)</jdk.build.range>
@@ -72,9 +72,9 @@
     <pln.cyclonedx-plugin.version>2.9.3</pln.cyclonedx-plugin.version>
     <pln.dependency-plugin.version>3.11.0</pln.dependency-plugin.version>
     <pln.deploy-plugin.version>3.2.0</pln.deploy-plugin.version>
-    <pln.enforcer-plugin.version>3.7.0</pln.enforcer-plugin.version>
-    <pln.extra-enforcer-rules.version>1.14.0</pln.extra-enforcer-rules.version>
-    <pln.flatten-plugin.version>1.10.1</pln.flatten-plugin.version>
+    <pln.enforcer-plugin.version>3.8.0</pln.enforcer-plugin.version>
+    <pln.extra-enforcer-rules.version>1.15.0</pln.extra-enforcer-rules.version>
+    <pln.flatten-plugin.version>1.10.2</pln.flatten-plugin.version>
     <pln.git-commit-id-plugin.version>10.1.1</pln.git-commit-id-plugin.version>
     <pln.gpg-plugin.version>3.2.8</pln.gpg-plugin.version>
     <pln.install-plugin.version>3.2.0</pln.install-plugin.version>
@@ -87,12 +87,12 @@
     <pln.resources-plugin.version>3.5.0</pln.resources-plugin.version>
     <pln.restrict-imports.version>3.0.2</pln.restrict-imports.version>
     <pln.site-plugin.version>4.0.0-M16</pln.site-plugin.version>
-    <pln.source-plugin.version>3.4.0</pln.source-plugin.version>
+    <pln.source-plugin.version>3.5.0</pln.source-plugin.version>
     <pln.spotbugs-maven-plugin.version>4.10.5.0</pln.spotbugs-maven-plugin.version>
     <pln.spotless-plugin.version>3.12.0</pln.spotless-plugin.version>
     <pln.surefire-plugin.version>3.7.0</pln.surefire-plugin.version>
     <pln.versions-maven-plugin.version>2.26.0</pln.versions-maven-plugin.version>
-    <pln.wrapper-plugin.version>3.3.4</pln.wrapper-plugin.version>
+    <pln.wrapper-plugin.version>3.4.0</pln.wrapper-plugin.version>
     <project.build.outputTimestamp>1970-01-01T00:00:00Z</project.build.outputTimestamp>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
