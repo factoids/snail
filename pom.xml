@@ -41,7 +41,7 @@
     <argLine/>
     <dep.assertj.version>3.27.7</dep.assertj.version>
     <dep.dataflow-nullaway.version>4.5.0</dep.dataflow-nullaway.version>
-    <dep.embedded-postgres-binaries.version>18.4.0</dep.embedded-postgres-binaries.version>
+    <dep.embedded-postgres-binaries.version>19.0.0</dep.embedded-postgres-binaries.version>
     <dep.embedded-postgres.version>2.2.3</dep.embedded-postgres.version>
     <dep.errorprone.version>2.54.0</dep.errorprone.version>
     <dep.helidon.version>4.5.8</dep.helidon.version>
