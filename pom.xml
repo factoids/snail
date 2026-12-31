@@ -44,7 +44,7 @@
     <dep.embedded-postgres-binaries.version>18.4.0</dep.embedded-postgres-binaries.version>
     <dep.embedded-postgres.version>2.2.3</dep.embedded-postgres.version>
     <dep.errorprone.version>2.54.0</dep.errorprone.version>
-    <dep.helidon.version>4.5.8</dep.helidon.version>
+    <dep.helidon.version>27.0.3</dep.helidon.version>
     <dep.hikari.version>7.1.0</dep.hikari.version>
     <dep.jdbi.version>3.56.0</dep.jdbi.version>
     <dep.jersey.version>3.1.11</dep.jersey.version>
