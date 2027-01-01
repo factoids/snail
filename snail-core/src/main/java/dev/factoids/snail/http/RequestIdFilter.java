@@ -19,7 +19,7 @@ import org.slf4j.MDC;
 public final class RequestIdFilter implements ContainerRequestFilter, ContainerResponseFilter {
 
   private static final String REQUEST_ID = "X-Request-Id";
-  private static final String MDC_KEY = "requestId";
+  private static final String MDC_KEY = "request_id";
   private static final Pattern VALID = Pattern.compile("[A-Za-z0-9_-]{1,64}");
 
   @Override

@@ -50,7 +50,7 @@ public class Dispatcher {
       @Observes @Priority(Interceptor.Priority.PLATFORM_AFTER + 200) @Initialized(ApplicationScoped.class)
           Object event) {
     if (config.parallelism() > 0) {
-      schedule(this::expireJobs);
+      schedule(this::handleTimedOutJobs);
       schedule(this::dispatch);
     }
   }
@@ -79,9 +79,9 @@ public class Dispatcher {
         TimeUnit.MILLISECONDS);
   }
 
-  private void expireJobs() {
-    int retried = jobDao.retryExpired(config.maxAttempts());
-    int failed = jobDao.failExpired(config.maxAttempts());
+  private void handleTimedOutJobs() {
+    int retried = jobDao.retryTimedOut(config.maxAttempts());
+    int failed = jobDao.failTimedOut(config.maxAttempts());
     metrics.retried(retried);
     metrics.failed(failed);
     if (retried + failed > 0) {
@@ -119,7 +119,7 @@ public class Dispatcher {
 
   private void run(Job job) {
     try {
-      MDC.put("jobId", Long.toString(job.id()));
+      MDC.put("job_id", Long.toString(job.id()));
       if (!execute(job)) {
         logger.warn("job {} attempt {} finished after it expired, result ignored", job.id(), job.attempt());
       }
