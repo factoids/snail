@@ -10,4 +10,7 @@ updates:
           - minor
           - patch
     ignore:
+      - dependency-name: io.helidon:helidon-dependencies
+        update-types:
+          - version-update:semver-major
       - dependency-name: org.glassfish.jersey.media:jersey-media-json-jackson
