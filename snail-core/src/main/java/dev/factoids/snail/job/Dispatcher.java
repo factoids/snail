@@ -90,15 +90,17 @@ public class Dispatcher {
   }
 
   private void dispatch() {
-    List<Job> jobs;
-    do {
-      jobs = claimForFreeSlots();
+    while (true) {
+      List<Job> jobs = claimForFreeSlots();
+      if (jobs.isEmpty()) {
+        return;
+      }
       for (Job job : jobs) {
         Thread.ofVirtual()
             .name("%s-job-".formatted(config.appName()) + job.id())
             .start(() -> run(job));
       }
-    } while (!jobs.isEmpty());
+    }
   }
 
   private List<Job> claimForFreeSlots() {
