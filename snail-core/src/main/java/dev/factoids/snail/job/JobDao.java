@@ -86,7 +86,7 @@ delete from in_progress_jobs where expires_at <= now() and attempt < :maxAttempt
 )
 insert into jobs (job_id, attempt, scheduled_at) select job_id, attempt + 1, now() from expired
 """)
-  int retryExpired(int maxAttempts);
+  int retryTimedOut(int maxAttempts);
 
   @SqlUpdate("""
 with expired as (
@@ -94,7 +94,7 @@ delete from in_progress_jobs where expires_at <= now() and attempt >= :maxAttemp
 )
 insert into failed_jobs (job_id, attempt, started_at, error) select job_id, attempt, started_at, 'timed out' from expired
 """)
-  int failExpired(int maxAttempts);
+  int failTimedOut(int maxAttempts);
 
   @SqlQuery("select count(*) from jobs where scheduled_at <= now()")
   long countDue();

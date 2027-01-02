@@ -275,6 +275,10 @@ Port 8081 has no authentication, so do not make it public.
 - `/health/ready`: the app can connect to the database
 - `/metrics`: Prometheus metrics, job metrics start with `snail_`
 
+`EventListener` receives events, such as failed jobs and timeouts. By default, they are logged, for example `event=job_failed job_id=1 attempt=1`.
+
+An implementation with `@Alternative`, `@Priority(1)` and `@ApplicationScoped` replaces the default. It can extend `EventListener.Logging` to keep the logs. It must not throw, because an exception can stop the app from running jobs.
+
 ## Config options
 
 Set in `microprofile-config.properties` or as environment variables, which take precedence. For example, `snail.db.password` is `SNAIL_DB_PASSWORD`.

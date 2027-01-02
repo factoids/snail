@@ -17,11 +17,8 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import java.lang.invoke.MethodHandles;
 import java.util.Map;
 import java.util.Optional;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @Path("/api/v1/jobs")
 @Produces(MediaType.APPLICATION_JSON)
@@ -29,18 +26,17 @@ import org.slf4j.LoggerFactory;
 @ApplicationScoped
 public class JobResource {
 
-  private static final Logger logger =
-      LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
   private final Authorizer authorizer;
   private final Validator validator;
   private final JobDao jobDao;
+  private final EventListener eventListener;
 
   @Inject
-  public JobResource(Authorizer authorizer, Validator validator, JobDao jobDao) {
+  public JobResource(Authorizer authorizer, Validator validator, JobDao jobDao, EventListener eventListener) {
     this.authorizer = authorizer;
     this.validator = validator;
     this.jobDao = jobDao;
+    this.eventListener = eventListener;
   }
 
   @POST
@@ -56,7 +52,7 @@ public class JobResource {
           .entity(Map.of("job_id", jobDao.findId(idempotencyKey)))
           .build();
     }
-    logger.info("scheduled job with jobId={} scheduledAt={}", jobId.get(), request.scheduledAt());
+    eventListener.jobStored(new EventListener.Event.JobStored(jobId.get(), request.scheduledAt()));
     return Response.ok(Map.of("job_id", jobId.get())).build();
   }
 

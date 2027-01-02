@@ -20,7 +20,7 @@ final class UserParamProvider implements ValueParamProvider {
     if (parameter.getSource() == Parameter.Source.CONTEXT && parameter.getRawType() == User.class) {
       return request -> {
         User user = resolver.resolve(request.getSecurityContext().getUserPrincipal());
-        MDC.put("userId", user.id());
+        MDC.put("user_id", user.id());
         return user;
       };
     }
